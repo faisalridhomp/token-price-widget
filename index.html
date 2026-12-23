@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>token-price-widget — demo</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        margin: 2rem auto;
+        max-width: 640px;
+        padding: 0 1rem;
+        line-height: 1.5;
+      }
+      code { background: #f4f4f5; padding: 0.1em 0.3em; border-radius: 4px; }
+      @media (prefers-color-scheme: dark) {
+        body { background: #09090b; color: #fafafa; }
+        code { background: #27272a; }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>token-price-widget demo</h1>
+    <p>
+      Live USD prices and 24h change from the CoinGecko public
+      <code>simple/price</code> API, refreshed every 60 seconds. If the API is
+      unreachable or rate-limited, the widget shows clearly labelled sample
+      data instead of stale numbers pretending to be live.
+    </p>
+
+    <!-- The whole embed: one div + one module script. -->
+    <div data-token-price-widget data-ids="bitcoin,ethereum,solana"></div>
+    <script type="module" src="./widget.js"></script>
+
+    <h2>Embed it</h2>
+    <pre><code>&lt;div data-token-price-widget data-ids="bitcoin,ethereum"&gt;&lt;/div&gt;
+&lt;script type="module" src="./widget.js"&gt;&lt;/script&gt;</code></pre>
+    <p>
+      Coin ids are CoinGecko ids (e.g. <code>bitcoin</code>,
+      <code>usd-coin</code>), not ticker symbols. Optional:
+      <code>data-refresh-ms="120000"</code> (minimum 15000, to respect the
+      keyless rate limit).
+    </p>
+  </body>
+</html>
