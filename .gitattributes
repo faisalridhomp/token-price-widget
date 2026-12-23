@@ -1,0 +1,3 @@
+*.js linguist-detectable=true linguist-language=JavaScript
+README.md linguist-detectable=false
+LICENSE linguist-detectable=false
